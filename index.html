@@ -34,10 +34,14 @@ svg{width:100%;height:100%;min-height:0}
 .fly svg{animation:sh .45s .75s}
 @keyframes fly{to{transform:translate(-92px,-28px) rotate(-560deg)}}
 @keyframes sh{25%{transform:translate(-8px,4px)}50%{transform:translate(8px,-4px)}75%{transform:translate(-4px,2px)}}
-#res{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(10,14,24,.55)}
-#res[hidden]{display:none}
-.card{background:var(--card);border-radius:20px;padding:22px;max-width:360px;width:100%;display:flex;flex-direction:column;gap:10px}
-#tt{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-size:24px;line-height:1.3}
+#res,#intro{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(10,14,24,.55)}
+#res[hidden],#intro[hidden]{display:none}
+#intro{z-index:5}
+#intro ol{margin:0;padding-left:1.3em;font-size:15px;line-height:1.7}
+#intro p{margin:0;font-size:15px;line-height:1.6}
+#intro small{font-size:13px;font-family:"Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+.card{background:var(--card);border-radius:20px;padding:22px;max-height:92svh;overflow:auto;max-width:360px;width:100%;display:flex;flex-direction:column;gap:10px}
+#tt,.ttl{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-size:24px;line-height:1.3}
 #ss{font-size:22px;font-weight:900;color:var(--acc)}
 #cc{margin:0;font-size:18px;line-height:1.6;font-weight:900}
 button{font:inherit;font-weight:900;font-size:17px;min-height:54px;border-radius:16px;border:0;background:var(--acc);color:#fff;cursor:pointer}
@@ -60,6 +64,7 @@ header,#claim,svg{grid-column:1}
 <div class="pn" id="pl"><div class="fill" id="fl"></div><i class="en t">0°</i><i class="en b">90°</i><div class="in"><span>頭の角度（下へなぞる）</span></div></div>
 
 </main>
+<section id="intro"><div class="card"><div class="ttl">謝罪の達人・極<small>（仮）</small></div><p>理不尽すぎるクレーマーに、頭を下げる角度ぴったりで許しを請うゲームです。</p><ol><li>クレーマーが「〇〇度で頭を下げろ」と要求してきます。</li><li>下のパネルを、上から下へなぞります。指を離した位置が、頭を下げた角度になります。</li><li>速すぎると「雑」、遅すぎると「ふてぶてしい」と怒られます。1〜2秒くらいが目安です。</li><li>失敗すると怒りゲージが上がり、満タンになると机が飛んできます。5件乗り切ればクリアです。</li></ol><button id="go">はじめる</button></div></section>
 <section id="res" hidden><div class="card"><div id="tt"></div><div id="ss"></div><p id="cc"></p><button id="re">もう一度</button></div></section>
 <script>
 const $=s=>document.querySelector(s),pl=$('#pl');
@@ -133,5 +138,6 @@ requestAnimationFrame(f)});
 function reset(){clearTimeout(tm);document.body.classList.remove('fly');$('#res').hidden=true;
 st={r:0,anger:20,angle:0,trem:0,act:false,down:false,sum:0,t0:0,f:{fast:0,slow:0,deep:0,shallow:0}};face();upd();nextRound()}
 $('#re').onclick=reset;
+$('#go').onclick=()=>{$('#intro').hidden=true;reset()};
 reset();
 </script></body></html>
