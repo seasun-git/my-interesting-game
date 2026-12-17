@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>謝罪の達人・極（仮）</title>
+<meta name="claude:search" content="理不尽なクレーマーに、指でなぞって頭を下げる角度を合わせて謝るスマホ向けミニゲーム。判定は0.1度単位でシビア。怒りが溜まると机が飛んでくる。クソゲー風の謝罪アクション。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff4;--ink:#1b2438;--sub:#5b657a;--card:#f8f9fc;--line:#cfd5e1;--acc:#d6293e;--fill:#3b5bdb;--fill2:#0f9f7e;--desk:#9a7b5b;--suit:#2b3a5c;--skin:#f4d3b0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1420;--ink:#e8ecf5;--sub:#9aa5bd;--card:#182033;--line:#2a3550;--acc:#ff5368;--fill:#6c8cff;--fill2:#34d1a8;--desk:#7a6247;--suit:#5c76b3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1420;--ink:#e8ecf5;--sub:#9aa5bd;--card:#182033;--line:#2a3550;--acc:#ff5368;--fill:#6c8cff;--fill2:#34d1a8;--desk:#7a6247;--suit:#5c76b3}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+main{height:100svh;max-width:760px;margin:0 auto;padding:10px 12px 12px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) 34svh;gap:8px 10px}
+header,#claim,svg{grid-column:1/3}
+#pl{grid-column:1/3}
+header{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px}
+h1{margin:0;font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-size:17px;font-weight:400;flex:1;white-space:nowrap}
+.an{width:90px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.an i{display:block;height:100%;width:20%;background:var(--acc);transition:width .4s}
+#claim{margin:0;min-height:3.6em;padding:6px 10px;border-left:5px solid var(--acc);background:var(--card);font-size:15px;line-height:1.5;font-weight:900}
+svg{width:100%;height:100%;min-height:0}
+.pn{position:relative;border-radius:18px;border:2px solid var(--line);background:var(--card);overflow:hidden;touch-action:none}
+.fill{position:absolute;left:0;right:0;opacity:.35}
+#pl .fill{top:0;height:0;background:var(--fill)}
+#pr .fill{bottom:0;height:0;background:var(--fill2)}
+.en{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:13px;font-weight:900;color:var(--sub)}
+.en.t{top:8px}.en.b{bottom:8px}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;gap:2px}
+.in span{font-size:13px;color:var(--sub);font-weight:900}
+.in b{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+#dk{transform-box:fill-box;transform-origin:center}
+.fly #dk{animation:fly .8s ease-in forwards}
+.fly svg{animation:sh .45s .75s}
+@keyframes fly{to{transform:translate(-92px,-28px) rotate(-560deg)}}
+@keyframes sh{25%{transform:translate(-8px,4px)}50%{transform:translate(8px,-4px)}75%{transform:translate(-4px,2px)}}
+#res,#intro{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(10,14,24,.55)}
+#res[hidden],#intro[hidden]{display:none}
+#intro{z-index:5}
+#intro ol{margin:0;padding-left:1.3em;font-size:15px;line-height:1.7}
+#intro p{margin:0;font-size:15px;line-height:1.6}
+#intro small{font-size:13px;font-family:"Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+.card{background:var(--card);border-radius:20px;padding:22px;max-height:92svh;overflow:auto;max-width:360px;width:100%;display:flex;flex-direction:column;gap:10px}
+#tt,.ttl{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-size:24px;line-height:1.3}
+#ss{font-size:22px;font-weight:900;color:var(--acc)}
+#cc{margin:0;font-size:18px;line-height:1.6;font-weight:900}
+button{font:inherit;font-weight:900;font-size:17px;min-height:54px;border-radius:16px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(orientation:landscape) and (max-height:520px){
+main{grid-template-columns:1fr 24%;grid-template-rows:auto auto minmax(0,1fr)}
+header,#claim,svg{grid-column:1}
+#pl{grid-column:2;grid-row:1/4}}
+</style></head><body>
+<main id="m">
+<header><h1>謝罪の達人・極</h1><span>怒り</span><div class="an"><i id="ag"></i></div><span id="rd">1/5</span></header>
+<p id="claim">…</p>
+<svg viewBox="0 0 240 150" aria-label="謝罪の場面">
+<line x1="0" y1="148" x2="240" y2="148" stroke="var(--line)" stroke-width="2"/>
+<g id="dk"><rect x="122" y="108" width="62" height="6" rx="2" fill="var(--desk)"/><rect x="126" y="114" width="5" height="34" fill="var(--desk)"/><rect x="175" y="114" width="5" height="34" fill="var(--desk)"/></g>
+<g id="cl"><rect x="196" y="106" width="30" height="42" rx="6" fill="var(--suit)"/><circle id="fc" cx="211" cy="88" r="17"/><path id="b1" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path id="b2" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="205" cy="88" r="1.8" fill="var(--ink)"/><circle cx="217" cy="88" r="1.8" fill="var(--ink)"/><path id="mo" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(36 120)"><rect x="-6" y="0" width="12" height="28" fill="var(--suit)"/><g id="tor"><rect x="-8" y="-58" width="16" height="60" rx="7" fill="var(--suit)"/><g id="hd"><circle cx="0" cy="-69" r="11" fill="var(--skin)"/><path d="M8 -80q4 5 0 8" fill="none" stroke="var(--fill)" stroke-width="2"/></g></g></g>
+<text id="tx" x="6" y="30" font-size="9" font-weight="900" fill="var(--sub)">ごめんなさい</text>
+</svg>
+<div class="pn" id="pl"><div class="fill" id="fl"></div><i class="en t">0°</i><i class="en b">90°</i><div class="in"><span>頭の角度（下へなぞる）</span></div></div>
+
+</main>
+<section id="intro"><div class="card"><div class="ttl">謝罪の達人・極<small>（仮）</small></div><p>理不尽すぎるクレーマーに、頭を下げる角度ぴったりで許しを請うゲームです。</p><ol><li>クレーマーが「〇〇度で頭を下げろ」と要求してきます。</li><li>下のパネルを、上から下へなぞります。指を離した位置が、頭を下げた角度になります。</li><li>速すぎると「雑」、遅すぎると「ふてぶてしい」と怒られます。1〜2秒くらいが目安です。</li><li>失敗すると怒りゲージが上がり、満タンになると机が飛んできます。5件乗り切ればクリアです。</li></ol><button id="go">はじめる</button></div></section>
+<section id="res" hidden><div class="card"><div id="tt"></div><div id="ss"></div><p id="cc"></p><button id="re">もう一度</button></div></section>
+<script>
+const $=s=>document.querySelector(s),pl=$('#pl');
+const OP=['電車で隣の人のため息が気に入らなかった責任を取れ','今朝の天気が微妙だったのはお前のせいだ','うちの犬が最近つれないのは、お前の気配のせいだ','月曜日が来るのを止められなかっただろう','コンビニのお箸が1本多かった件を謝れ','俺の傘が風で裏返った。お前が悪い'];
+const TOL=[7,6,5,4,3],N=5;
+let st,tg,tm;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function upd(){
+$('#tor').setAttribute('transform',`rotate(${st.angle})`);
+$('#fl').style.height=st.angle/90*100+'%';
+}
+function face(){
+const a=st.anger,d=a/100*7;
+$('#ag').style.width=a+'%';
+$('#fc').style.fill=`hsl(${Math.max(0,24-a*.24)} ${55+a*.35}% ${82-a*.32}%)`;
+$('#b1').setAttribute('d',`M200 77L208 ${77+d}`);$('#b2').setAttribute('d',`M214 ${77+d}L222 77`);
+$('#mo').setAttribute('d',`M204 97Q211 ${a>40?92:100} 218 97`);
+}
+function say(t){$('#claim').textContent=t}
+function nextRound(){
+if(st.r>=N)return end(true);
+tg={a:Math.round((25+Math.random()*60)*10)/10};
+$('#rd').textContent=(st.r+1)+'/'+N;
+st.angle=0;st.trem=0;st.act=false;st.down=false;upd();
+say('…');
+tm=setTimeout(()=>{
+say(`「${OP[Math.floor(Math.random()*OP.length)]}。${tg.a.toFixed(1)}度で頭を下げろ。」`);
+st.act=true;
+},900);
+}
+function judge(){
+st.act=false;
+const dur=(performance.now()-st.t0)/1000,tol=TOL[st.r];
+const ea=Math.abs(st.angle-tg.a);
+let msg,ok=false,acc=0;
+if(dur<.6){msg='誠意がない！雑だ！';st.f.fast++}
+else if(dur>2.4){msg='遅い！ふてぶてしい！';st.f.slow++}
+else if(ea>tol){if(st.angle>tg.a){msg='下げすぎだ！媚びてるのか！';st.f.deep++}else{msg='角度が足りん！';st.f.shallow++}}
+else{ok=true;acc=Math.round(cl(100-ea/tol*60,0,100));msg=acc>=90?'…完璧だ。許す。':'…まあ、ギリギリ許してやる。'}
+say(`「${msg}」（誤差 ${ea.toFixed(1)}度・${dur.toFixed(1)}秒）`);
+st.sum+=acc;st.anger=ok?Math.max(0,st.anger-20):st.anger+35;face();
+if(st.anger>=100){end(false);return}
+st.r++;tm=setTimeout(nextRound,2200);
+}
+function cmt(avg){
+const P=a=>a[Math.floor(Math.random()*a.length)],f=st.f;
+if(avg<0)return P(['机は人生で一番いい角度で飛んできました。','謝罪は届かず、物理だけが届きました。','机にも謝りましたが、もう遅かったです。']);
+if(avg>=85)return '角度が正確すぎて、分度器が嫉妬しています。';
+const m=Object.keys(f).sort((a,b)=>f[b]-f[a])[0];
+if(f[m]>0)return {fast:'勢いが良すぎて、頭が机にめり込みかけました。',slow:'ゆっくり下げすぎて、相手の怒りが一周して冷めました。',deep:'下げすぎて、もはや床と一体化しています。',shallow:'角度が浅すぎて、ただのうなずきでした。'}[m];
+return avg>=50?'誠意は伝わりました。たぶん。':'許されたというより、相手が疲れただけです。';
+}
+function end(clear){
+const avg=Math.round(st.sum/N);let t,c;
+if(clear){
+t=avg>=85?'謝罪の達人・極':avg>=70?'謝罪の達人':avg>=50?'一人前の謝罪':avg>=30?'新人の謝罪':'謝罪というより会釈';
+c=cmt(avg)}
+else{
+document.body.classList.add('fly');say('…（机が宙を舞った）');
+t='机の直撃を受けました';c=cmt(-1)}
+setTimeout(()=>{$('#tt').textContent=t;$('#ss').textContent='平均精度 '+avg+'点';$('#cc').textContent=c;$('#res').hidden=false},clear?300:1700);
+}
+function pos(e,el){const r=el.getBoundingClientRect();return cl((e.clientY-r.top)/r.height,0,1)}
+pl.addEventListener('pointerdown',e=>{e.preventDefault();pl.setPointerCapture(e.pointerId);if(!st.act||st.down)return;st.down=true;st.t0=performance.now();st.angle=Math.round(pos(e,pl)*900)/10;upd()});
+pl.addEventListener('pointermove',e=>{if(st.down){st.angle=Math.round(pos(e,pl)*900)/10;upd()}});
+['pointerup','pointercancel'].forEach(v=>pl.addEventListener(v,()=>{if(st.down){st.down=false;judge()}}));
+requestAnimationFrame(function f(t){const j=st.trem/100*3;
+$('#hd').setAttribute('transform',`translate(${Math.sin(t/17)*j} ${Math.cos(t/13)*j})`);
+$('#tx').setAttribute('transform',`translate(${Math.sin(t/15)*j*1.5} 0)`);
+requestAnimationFrame(f)});
+function reset(){clearTimeout(tm);document.body.classList.remove('fly');$('#res').hidden=true;
+st={r:0,anger:20,angle:0,trem:0,act:false,down:false,sum:0,t0:0,f:{fast:0,slow:0,deep:0,shallow:0}};face();upd();nextRound()}
+$('#re').onclick=reset;
+$('#go').onclick=()=>{$('#intro').hidden=true;reset()};
+reset();
+</script></body></html>
